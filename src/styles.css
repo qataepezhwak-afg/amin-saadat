@@ -162,7 +162,21 @@
 }
 
 @layer components {
-  .hero-bg { background: var(--gradient-hero); }
+  /* The dot pattern is painted by a pseudo-element so it never replaces the
+     gradient set by .hero-bg (a background-image declaration would overwrite it). */
+  .hero-bg {
+    background-color: oklch(0.36 0.08 195);
+    background-image: var(--gradient-hero);
+  }
   .card-soft { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
-  .pattern { background-image: radial-gradient(oklch(1 0 0 / 0.12) 1px, transparent 1px); background-size: 18px 18px; }
+  .pattern { position: relative; }
+  .pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: radial-gradient(oklch(1 0 0 / 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
+  }
 }
