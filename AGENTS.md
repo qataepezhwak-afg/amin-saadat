@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Structure
+- The site is one company site with sub-apps: the company landing is `/`, the market lives under `/bazarcha/*` (layout `src/routes/bazarcha.tsx`), the worker directory under `/karagah`. Why: each initiative is one tab in the company menu; new initiatives get their own path prefix the same way.
+- Old top-level market paths (`/cart`, `/wallet`, `/shops/$shopId`) stay as permanent redirects. Why: they were published.

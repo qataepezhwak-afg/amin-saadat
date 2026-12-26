@@ -10,13 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BazarchaRouteImport } from './routes/bazarcha'
 import { Route as CartRouteImport } from './routes/cart'
+import { Route as KaragahRouteImport } from './routes/karagah'
 import { Route as WalletRouteImport } from './routes/wallet'
+import { Route as BazarchaIndexRouteImport } from './routes/bazarcha.index'
+import { Route as BazarchaCartRouteImport } from './routes/bazarcha.cart'
+import { Route as BazarchaWalletRouteImport } from './routes/bazarcha.wallet'
 import { Route as ShopsShopIdRouteImport } from './routes/shops.$shopId'
+import { Route as BazarchaShopsShopIdRouteImport } from './routes/bazarcha.shops.$shopId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BazarchaRoute = BazarchaRouteImport.update({
+  id: '/bazarcha',
+  path: '/bazarcha',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -24,47 +35,121 @@ const CartRoute = CartRouteImport.update({
   path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KaragahRoute = KaragahRouteImport.update({
+  id: '/karagah',
+  path: '/karagah',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WalletRoute = WalletRouteImport.update({
   id: '/wallet',
   path: '/wallet',
   getParentRoute: () => rootRouteImport,
+} as any)
+const BazarchaIndexRoute = BazarchaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BazarchaRoute,
+} as any)
+const BazarchaCartRoute = BazarchaCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => BazarchaRoute,
+} as any)
+const BazarchaWalletRoute = BazarchaWalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => BazarchaRoute,
 } as any)
 const ShopsShopIdRoute = ShopsShopIdRouteImport.update({
   id: '/shops/$shopId',
   path: '/shops/$shopId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BazarchaShopsShopIdRoute = BazarchaShopsShopIdRouteImport.update({
+  id: '/shops/$shopId',
+  path: '/shops/$shopId',
+  getParentRoute: () => BazarchaRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bazarcha': typeof BazarchaRouteWithChildren
   '/cart': typeof CartRoute
+  '/karagah': typeof KaragahRoute
   '/wallet': typeof WalletRoute
+  '/bazarcha/cart': typeof BazarchaCartRoute
+  '/bazarcha/wallet': typeof BazarchaWalletRoute
   '/shops/$shopId': typeof ShopsShopIdRoute
+  '/bazarcha/': typeof BazarchaIndexRoute
+  '/bazarcha/shops/$shopId': typeof BazarchaShopsShopIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cart': typeof CartRoute
+  '/karagah': typeof KaragahRoute
   '/wallet': typeof WalletRoute
+  '/bazarcha/cart': typeof BazarchaCartRoute
+  '/bazarcha/wallet': typeof BazarchaWalletRoute
   '/shops/$shopId': typeof ShopsShopIdRoute
+  '/bazarcha': typeof BazarchaIndexRoute
+  '/bazarcha/shops/$shopId': typeof BazarchaShopsShopIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bazarcha': typeof BazarchaRouteWithChildren
   '/cart': typeof CartRoute
+  '/karagah': typeof KaragahRoute
   '/wallet': typeof WalletRoute
+  '/bazarcha/cart': typeof BazarchaCartRoute
+  '/bazarcha/wallet': typeof BazarchaWalletRoute
   '/shops/$shopId': typeof ShopsShopIdRoute
+  '/bazarcha/': typeof BazarchaIndexRoute
+  '/bazarcha/shops/$shopId': typeof BazarchaShopsShopIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cart' | '/wallet' | '/shops/$shopId'
+  fullPaths:
+    | '/'
+    | '/bazarcha'
+    | '/cart'
+    | '/karagah'
+    | '/wallet'
+    | '/bazarcha/cart'
+    | '/bazarcha/wallet'
+    | '/shops/$shopId'
+    | '/bazarcha/'
+    | '/bazarcha/shops/$shopId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cart' | '/wallet' | '/shops/$shopId'
-  id: '__root__' | '/' | '/cart' | '/wallet' | '/shops/$shopId'
+  to:
+    | '/'
+    | '/cart'
+    | '/karagah'
+    | '/wallet'
+    | '/bazarcha/cart'
+    | '/bazarcha/wallet'
+    | '/shops/$shopId'
+    | '/bazarcha'
+    | '/bazarcha/shops/$shopId'
+  id:
+    | '__root__'
+    | '/'
+    | '/bazarcha'
+    | '/cart'
+    | '/karagah'
+    | '/wallet'
+    | '/bazarcha/cart'
+    | '/bazarcha/wallet'
+    | '/shops/$shopId'
+    | '/bazarcha/'
+    | '/bazarcha/shops/$shopId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BazarchaRoute: typeof BazarchaRouteWithChildren
   CartRoute: typeof CartRoute
+  KaragahRoute: typeof KaragahRoute
   WalletRoute: typeof WalletRoute
   ShopsShopIdRoute: typeof ShopsShopIdRoute
 }
@@ -78,11 +163,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bazarcha': {
+      id: '/bazarcha'
+      path: '/bazarcha'
+      fullPath: '/bazarcha'
+      preLoaderRoute: typeof BazarchaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cart': {
       id: '/cart'
       path: '/cart'
       fullPath: '/cart'
       preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/karagah': {
+      id: '/karagah'
+      path: '/karagah'
+      fullPath: '/karagah'
+      preLoaderRoute: typeof KaragahRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wallet': {
@@ -92,6 +191,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WalletRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bazarcha/': {
+      id: '/bazarcha/'
+      path: '/'
+      fullPath: '/bazarcha/'
+      preLoaderRoute: typeof BazarchaIndexRouteImport
+      parentRoute: typeof BazarchaRoute
+    }
+    '/bazarcha/cart': {
+      id: '/bazarcha/cart'
+      path: '/cart'
+      fullPath: '/bazarcha/cart'
+      preLoaderRoute: typeof BazarchaCartRouteImport
+      parentRoute: typeof BazarchaRoute
+    }
+    '/bazarcha/wallet': {
+      id: '/bazarcha/wallet'
+      path: '/wallet'
+      fullPath: '/bazarcha/wallet'
+      preLoaderRoute: typeof BazarchaWalletRouteImport
+      parentRoute: typeof BazarchaRoute
+    }
     '/shops/$shopId': {
       id: '/shops/$shopId'
       path: '/shops/$shopId'
@@ -99,12 +219,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopsShopIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bazarcha/shops/$shopId': {
+      id: '/bazarcha/shops/$shopId'
+      path: '/shops/$shopId'
+      fullPath: '/bazarcha/shops/$shopId'
+      preLoaderRoute: typeof BazarchaShopsShopIdRouteImport
+      parentRoute: typeof BazarchaRoute
+    }
   }
 }
 
+interface BazarchaRouteChildren {
+  BazarchaCartRoute: typeof BazarchaCartRoute
+  BazarchaWalletRoute: typeof BazarchaWalletRoute
+  BazarchaIndexRoute: typeof BazarchaIndexRoute
+  BazarchaShopsShopIdRoute: typeof BazarchaShopsShopIdRoute
+}
+
+const BazarchaRouteChildren: BazarchaRouteChildren = {
+  BazarchaCartRoute: BazarchaCartRoute,
+  BazarchaWalletRoute: BazarchaWalletRoute,
+  BazarchaIndexRoute: BazarchaIndexRoute,
+  BazarchaShopsShopIdRoute: BazarchaShopsShopIdRoute,
+}
+
+const BazarchaRouteWithChildren = BazarchaRoute._addFileChildren(
+  BazarchaRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BazarchaRoute: BazarchaRouteWithChildren,
   CartRoute: CartRoute,
+  KaragahRoute: KaragahRoute,
   WalletRoute: WalletRoute,
   ShopsShopIdRoute: ShopsShopIdRoute,
 }
