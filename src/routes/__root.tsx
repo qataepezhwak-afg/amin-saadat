@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useSuspenseQuery } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
@@ -11,6 +11,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { ContentProvider, contentOptions } from "@/lib/content";
 import { StoreProvider } from "@/lib/store";
 import { Header } from "@/components/site/Header";
 import appCss from "../styles.css?url";
@@ -77,6 +79,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({ context }) => context.queryClient.ensureQueryData(contentOptions()),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -129,11 +132,22 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <ContentRoot queryClient={queryClient} />
+    </QueryClientProvider>
+  );
+}
+
+function ContentRoot({queryClient}:{queryClient:QueryClient}) {
+  const {data}=useSuspenseQuery(contentOptions());
+  const router=useRouter();
+  useEffect(()=>{const {data:{subscription}}=supabase.auth.onAuthStateChange(event=>{if(event!=="SIGNED_IN"&&event!=="SIGNED_OUT"&&event!=="USER_UPDATED")return;router.invalidate();if(event!=="SIGNED_OUT")queryClient.invalidateQueries();});return ()=>subscription.unsubscribe();},[router,queryClient]);
+  return (
+    <ContentProvider content={data.content}>
       <StoreProvider>
         <Header />
         <Outlet />
         <Toaster position="top-center" />
       </StoreProvider>
-    </QueryClientProvider>
+    </ContentProvider>
   );
 }

@@ -32,3 +32,4 @@ use the editor.
 ## Structure
 - The site is one company site with sub-apps: the company landing is `/`, the market lives under `/bazarcha/*` (layout `src/routes/bazarcha.tsx`), the worker directory under `/karagah`. Why: each initiative is one tab in the company menu; new initiatives get their own path prefix the same way.
 - Old top-level market paths (`/cart`, `/wallet`, `/shops/$shopId`) stay as permanent redirects. Why: they were published.
+- Site content is stored as validated Lovable Cloud content documents and consumed through the shared content provider; `/board` writes require a verified administrator role and revision match. Why: public pages and management must share one source without allowing visitors to edit or overwrite concurrent changes.

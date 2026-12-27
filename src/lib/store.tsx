@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { products, splitPayment } from "./market";
+import { splitPayment } from "./market";
+import { useContent } from "./content";
 
 export type CartItem = { productId: string; qty: number };
 export type Tx = { id: string; date: string; kind: "خرید" | "شارژ"; shopId?: string; amount: number; fee: number; status: "تکمیل" | "در انتظار" };
@@ -13,6 +14,7 @@ const C = createContext<Ctx | null>(null);
 const KEY = "bazarcha-v1";
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const {products}=useContent();
   const [cart, setCart] = useState<CartItem[]>([]);
   const [txs, setTxs] = useState<Tx[]>([]);
   const [balance, setBalance] = useState(10000);
