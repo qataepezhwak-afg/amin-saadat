@@ -1,5 +1,5 @@
 # Current work
-- [ ] Connect editable site content and catalogs to Lovable Cloud.
-- [ ] Add protected /board with editing, add/remove, validation and conflict protection.
-- [ ] Verify public pages, access restrictions and saved changes.
-- [ ] Grant /board access to the verified daryasign9@gmail.com account.
+- [x] Connect editable site content and catalogs to Lovable Cloud.
+- [x] Add protected /board with editing, add/remove, validation and conflict protection.
+- [x] Verify public pages, access restrictions and saved changes.
+- [x] Grant /board access to the verified daryasign9@gmail.com account.

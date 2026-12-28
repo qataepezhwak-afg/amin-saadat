@@ -24,6 +24,7 @@ const HIRED_KEY = "karagah-hired";
 const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]!);
 
 function Stars({ value, onRate }: { value: number; onRate?: (n: number) => void }) {
+  const t = useCopy();
   return (
     <div className="flex gap-0.5" dir="ltr">
       {[1, 2, 3, 4, 5].map((i) => (
