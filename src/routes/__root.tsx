@@ -87,10 +87,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "خدمات لوژستیکی امین سعادت | Amin Saadat Logistic Services" },
+      { title: "امین سعادت گروپ | Amin Saadat Group" },
       { name: "description", content: "آدرس مطمئن برای تجارت، لوژستیک، ساختمان و سرک‌سازی در افغانستان." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "خدمات لوژستیکی امین سعادت" },
+      { property: "og:title", content: "امین سعادت گروپ" },
       { property: "og:description", content: "آدرس مطمئن برای تجارت، لوژستیک، ساختمان و سرک‌سازی در افغانستان." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

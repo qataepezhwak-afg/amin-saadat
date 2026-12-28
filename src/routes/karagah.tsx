@@ -129,7 +129,7 @@ function Karagah() {
           </div>
         </div>
       )}
-      <footer className="py-8 text-center text-sm text-muted-foreground">{t("کارآگاه — ابتکاری از خدمات لوژستیکی امین سعادت")}</footer>
+      <footer className="py-8 text-center text-sm text-muted-foreground">{t("کارآگاه — ابتکاری از امین سعادت گروپ")}</footer>
     </div>
   );
 }

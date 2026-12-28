@@ -5,9 +5,9 @@ import { useContent } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "خدمات لوژستیکی امین سعادت | تجارت، لوژستیک، ساختمان و سرک‌سازی" },
-    { name: "description", content: "خدمات لوژستیکی امین سعادت؛ آدرس مطمئن و محبوب برای تجارت، لوژستیک، ساختمان و سرک‌سازی، و مبتکر بازارچه و کارآگاه." },
-    { property: "og:title", content: "خدمات لوژستیکی امین سعادت | Amin Saadat Logistic Services" },
+    { title: "امین سعادت گروپ | تجارت، لوژستیک، ساختمان و سرک‌سازی" },
+    { name: "description", content: "امین سعادت گروپ؛ آدرس مطمئن و محبوب برای تجارت، لوژستیک، ساختمان و سرک‌سازی، و مبتکر بازارچه و کارآگاه." },
+    { property: "og:title", content: "امین سعادت گروپ | Amin Saadat Group" },
     { property: "og:description", content: "تجارت، لوژستیک، ساختمان و سرک‌سازی — به‌علاوه بازارچه و کارآگاه." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
@@ -36,7 +36,7 @@ function Home() {
           </div>
         </div>
         <div className="card-soft flex items-center justify-center p-6 md:p-10">
-          <img src={site.logo} alt="لوگوی AS Group — Amin Saadat Logistic Services" width={1484} height={1060} fetchPriority="high" className="h-auto w-full max-w-md" />
+          <img src={site.logo} alt="لوگوی AS Group — Amin Saadat Group" width={1484} height={1060} fetchPriority="high" className="h-auto w-full max-w-md" />
         </div>
       </section>
 
